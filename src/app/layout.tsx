@@ -1,36 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { portfolioData } from '@/data/portfolio';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#111315',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ayush-rokad.vercel.app'),
+  metadataBase: new URL(portfolioData.meta.siteUrl),
   title: portfolioData.meta.title,
   description: portfolioData.meta.description,
   authors: [{ name: portfolioData.meta.author }],
   alternates: {
-    canonical: 'https://ayush-rokad.vercel.app/',
+    canonical: '/',
   },
   icons: {
     icon: '/favicon.svg',
@@ -40,8 +32,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: portfolioData.meta.title,
     description: portfolioData.meta.description,
-    url: 'https://ayush-rokad.vercel.app/',
-    siteName: 'Ayush Rokad',
+    url: portfolioData.meta.canonicalUrl,
+    siteName: portfolioData.meta.author,
     locale: 'en_US',
     type: 'website',
     images: [
@@ -49,7 +41,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Ayush Rokad | UI/UX & Product Designer',
+        alt: portfolioData.meta.title,
       },
     ],
   },
@@ -68,28 +60,27 @@ export const metadata: Metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Ayush Rokad',
-  jobTitle: 'UI/UX & Product Designer',
-  url: 'https://ayush-rokad.vercel.app/',
-  image: 'https://ayush-rokad.vercel.app/og-image.png',
+  name: portfolioData.meta.author,
+  jobTitle: portfolioData.meta.role,
+  url: portfolioData.meta.canonicalUrl,
+  image: `${portfolioData.meta.siteUrl}/og-image.png`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Surat',
     addressRegion: 'Gujarat',
     addressCountry: 'India',
   },
-  sameAs: [
-    'https://www.linkedin.com/in/ayushrokad/',
-    'https://github.com/ayushrokad/Ayush-Rokad',
-  ],
+  sameAs: [portfolioData.links.linkedin, portfolioData.links.github],
   knowsAbout: [
     'UI/UX Design',
     'Product Design',
+    'User Flows',
+    'Information Architecture',
     'Mobile App Design',
+    'Web Interface Design',
     'Design Systems',
     'Figma',
-    'Prototyping',
-    'E-commerce Experience Design',
+    'Interactive Prototyping',
   ],
 };
 
@@ -99,15 +90,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} dark scroll-smooth`}>
+    <html lang="en" className={inter.variable}>
       <head>
-        <link rel="canonical" href="https://ayush-rokad.vercel.app/" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#111315] text-[#F1F0EC] antialiased selection:bg-[#AFA4FF]/30 selection:text-white font-sans">
+      <body className="bg-canvas text-ink font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded focus:bg-canvas focus:text-ink focus:text-[13px] focus:border focus:border-divider"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

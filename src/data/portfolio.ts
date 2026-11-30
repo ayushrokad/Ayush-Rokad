@@ -1,314 +1,242 @@
+export interface NavItem {
+  label: string;
+  href: string;
+  download?: string;
+}
+
 export interface ExperienceEntry {
   company: string;
   role: string;
   period: string;
-  summary: string;
-  bullets: string[];
+  description: string;
+  logoSrc?: string;
 }
 
-export interface ProjectHighlight {
-  id: string;
+export interface ProjectEntry {
   number: string;
+  title: string;
   company: string;
+  category: string;
   period: string;
-  title: string;
   description: string;
-  bullets: string[];
-  scope: string;
-  status: string;
+  contribution: string;
+  status?: string;
 }
 
-export interface SkillItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
+export interface ToolItem {
+  name: string;
+  iconSrc: string;
+  iconWidth: number;
+  iconHeight: number;
+  darkBacking?: boolean;
 }
 
-export interface MetricItem {
-  value: string;
-  label: string;
+export interface ToolCategory {
+  category: string;
+  items: ToolItem[];
 }
 
-export interface SocialLink {
+export interface FooterLink {
   label: string;
   href: string;
   isExternal?: boolean;
+  download?: string;
 }
 
 export const portfolioData = {
   meta: {
-    title: "Ayush Rokad | UI/UX & Product Designer in Surat",
+    title: 'Ayush Rokad — UI/UX & Product Designer',
     description:
-      "UI/UX and product designer in Surat, India. 3+ years designing mobile and web apps, from UX flows and design systems to prototypes. Open to work.",
-    author: "Ayush Rokad",
-    siteUrl: "https://ayush-rokad.vercel.app",
-    canonicalUrl: "https://ayush-rokad.vercel.app/",
+      'UI/UX and Product Designer with 3+ years of experience designing mobile and web products. Based in Surat, India and open to remote opportunities.',
+    author: 'Ayush Rokad',
+    role: 'UI/UX & Product Designer',
+    siteUrl: 'https://ayush-rokad.vercel.app',
+    canonicalUrl: 'https://ayush-rokad.vercel.app/',
+  },
+  links: {
+    email: 'ayushrokad@gmail.com',
+    github: 'https://github.com/ayushrokad',
+    linkedin: 'https://www.linkedin.com/in/ayushrokad/',
+    resume: '/Ayush_Rokad_Resume.pdf',
+    resumeFileName: 'Ayush_Rokad_Resume.pdf',
   },
   navigation: {
-    brand: "AYUSH ROKAD",
-    links: [
-      { label: "About", href: "#about" },
-      { label: "Experience", href: "#experience" },
-      { label: "Selected Work", href: "#work" },
-      { label: "Skills", href: "#skills" },
-      { label: "Contact", href: "#contact" },
-    ],
-    cta: {
-      label: "Get in touch",
-      href: "#contact",
-    },
+    brand: 'AYUSH ROKAD',
+    items: [
+      { label: 'Overview', href: '#overview' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'Projects', href: '#projects' },
+      { label: 'Tools', href: '#tools' },
+      { label: 'Contact', href: '#contact' },
+      {
+        label: 'Download Resume',
+        href: '/Ayush_Rokad_Resume.pdf',
+        download: 'Ayush_Rokad_Resume.pdf',
+      },
+    ] as NavItem[],
   },
-  hero: {
-    eyebrow: "Ayush Rokad · UI/UX & Product Designer",
-    headline: {
-      line1: "I turn tangled product",
-      line2: "requirements into",
-      highlight: "clear, easy-to-use experiences.",
-    },
-    intro:
-      "I'm Ayush, a product designer with 3+ years of work on mobile and web products. I shape features, user flows and interfaces, usually in the gap where user needs, business goals and technical limits pull in different directions.",
-    ctas: {
-      primary: {
-        label: "See my work",
-        href: "#work",
-      },
-      secondary: {
-        label: "Say hello",
-        href: "#contact",
-      },
-    },
-    chips: [
-      {
-        label: "Experience",
-        value: "3+ years",
-      },
-      {
-        label: "Availability",
-        value: "Open to work",
-        isStatus: true,
-      },
-      {
-        label: "Focus",
-        value: "Mobile & web",
-      },
-      {
-        label: "Location",
-        value: "Surat, India (remote anywhere)",
-      },
-    ],
-  },
-  about: {
-    eyebrow: "01 / ABOUT",
-    headline: "From first idea to finished interface.",
+  intro: {
+    heading: "Hi, I'm Ayush 👋",
     paragraphs: [
-      "I started out designing mobile apps, which taught me the unglamorous things that make an interface feel right: consistency, small interaction details and shipping on a deadline. At Letmegrab I moved into product design proper, taking on feature thinking, end-to-end UX flows and components built to grow with the product.",
-      "I work closely with founders, product teams and developers. I work out what the business needs, raise technical constraints early, and hand over designs that are ready to build.",
+      "I'm a UI/UX & Product Designer with 3+ years of experience designing mobile and web products. I work across user flows, interface systems and prototypes, helping turn business requirements into clear, usable experiences.",
+      'Most recently, I worked at Letmegrab on seller and customer experiences for a local-commerce platform. Before that, I designed 150+ mobile applications at Code Infosys across utility, tutorial, guide and lightweight game categories.',
+      'Based in Surat, Gujarat, India. Open to full-time and part-time opportunities, including remote work worldwide.',
     ],
-    tagline: "Designed around users, built to scale.",
-    metrics: [
-      {
-        value: "3+",
-        label: "Years of experience",
-      },
-      {
-        value: "150+",
-        label: "Mobile apps designed",
-      },
-    ] as MetricItem[],
   },
   experience: {
-    eyebrow: "02 / EXPERIENCE",
-    headline: "Where I've worked.",
+    title: 'Experience',
     entries: [
       {
-        company: "Letmegrab E-Commerce Platform Pvt. Ltd.",
-        role: "UI/UX Designer",
-        period: "Dec 2024 – Oct 2026",
-        summary:
-          "I designed mobile and web experiences for the customer, seller and admin sides of a local commerce platform.",
-        bullets: [
-          "Owned UX flows and high-fidelity UI for core modules and later updates",
-          "Designed inventory, multi-store checkout, seller verification and store operations",
-          "Built and maintained the Figma component library the design system grew from",
-          "Worked directly with the founder and developers to keep designs practical to build",
-        ],
+        company: 'Letmegrab E-Commerce Platform Pvt. Ltd.',
+        role: 'UI/UX Designer',
+        period: 'December 2024 – October 2026',
+        description:
+          'Worked across seller and customer products for a local-commerce platform, collaborating with the founder and development team.',
+        logoSrc: '/companies/letmegrab.png',
       },
       {
-        company: "Code Infosys",
-        role: "UI/UX Designer",
-        period: "Jul 2023 – Oct 2024",
-        summary:
-          "I designed small mobile apps across very different concepts, as part of a 15-person design and development team.",
-        bullets: [
-          "Designed 150+ apps: utilities, tutorials, guides and games",
-          "Produced high-fidelity UI, reusable patterns and interactive prototypes",
-          "Added simple animations and micro-interactions to lightweight apps and games",
-          "Delivered consistent UI on real project deadlines",
-        ],
+        company: 'Code Infosys',
+        role: 'UI/UX Designer',
+        period: 'July 2023 – October 2024',
+        description:
+          'Designed mobile interfaces across utility, tutorial, guide and lightweight game applications.',
+        logoSrc: '/companies/code-infosys.png',
       },
     ] as ExperienceEntry[],
   },
-  selectedWork: {
-    eyebrow: "03 / SELECTED WORK",
-    headline: "Products I've worked on.",
-    intro: "A few of the platforms and apps I've helped build.",
-    projects: [
+  projects: {
+    title: 'Selected Product Experience',
+    intro:
+      "Product experiences I've contributed to across local commerce and mobile applications.",
+    entries: [
       {
-        id: "seller-app",
-        number: "01",
-        title: "Local Commerce Seller App",
-        company: "Letmegrab",
-        period: "2024–2026",
+        number: '01',
+        title: 'Local Commerce Seller App',
+        company: 'Letmegrab',
+        category: 'Mobile Product Design',
+        period: '2024–2026',
         description:
-          "A seller app that lets local merchants run their whole store from one place: catalog, inventory, orders and customer engagement.",
-        bullets: [
-          "Redesigned existing seller modules to make them easier to use",
-          "Mapped UX flows for catalog, inventory, orders and merchant verification",
-          "Added Store Highlights and an Alerts view that surfaces what needs attention",
-          "Kept Figma components and prototypes organised as the product grew",
-        ],
-        scope: "2,000+ screens and modules (approx.)",
-        status: "In testing, pre-launch",
+          'A mobile platform helping local merchants manage products, inventory, orders, verification and store information.',
+        contribution:
+          'Redesigned existing modules and designed new UX flows across product catalog, inventory, orders, verification and store management. Also designed Store Highlights and an Alerts experience.',
+        status: 'Testing / pre-launch when my work concluded.',
       },
       {
-        id: "customer-app",
-        number: "02",
-        title: "Local Commerce Customer App",
-        company: "Letmegrab",
-        period: "2024–2026",
+        number: '02',
+        title: 'Local Commerce Customer App',
+        company: 'Letmegrab',
+        category: 'Mobile Product Design',
+        period: '2024–2026',
         description:
-          "A shopping app that helps people find and buy from stores near them, built around easy multi-store ordering and flexible fulfilment.",
-        bullets: [
-          "Shaped the customer journey, from discovering nearby stores to checkout",
-          "Designed multi-store checkout so split orders stay clear",
-          "Designed in-store pickup and doorstep delivery, chosen per store and per order",
-          "Prototyped key flows and documented component states and interactions",
-        ],
-        scope: "1,800+ screens and modules (approx.)",
-        status: "In testing, pre-launch",
+          'A shopping experience helping customers discover nearby local stores and order from multiple merchants.',
+        contribution:
+          'Designed store discovery, customer journeys, multi-store checkout and order experiences, including in-store pickup and doorstep delivery options.',
+        status: 'Testing / pre-launch when my work concluded.',
       },
       {
-        id: "mobile-apps",
-        number: "03",
-        title: "150+ Mobile Applications",
-        company: "Code Infosys",
-        period: "2023–2024",
+        number: '03',
+        title: '150+ Mobile Applications',
+        company: 'Code Infosys',
+        category: 'Mobile UI/UX Design',
+        period: '2023–2024',
         description:
-          "A large set of small apps: utility tools, tutorials, guides and light games.",
-        bullets: [
-          "Designed clear, accessible interfaces across very different app categories",
-          "Built reusable UI patterns that sped up each new app",
-          "Added basic animation and micro-interactions to the games",
-          "Shipped alongside developers on active release schedules",
-        ],
-        scope: "150+ apps",
-        status: "Shipped and live",
+          'Designed more than 150 utility, tutorial, guide and lightweight game application interfaces.',
+        contribution:
+          'Worked on high-fidelity interfaces, reusable UI patterns, prototypes and basic interaction design.',
       },
-    ] as ProjectHighlight[],
+    ] as ProjectEntry[],
   },
-  skills: {
-    eyebrow: "04 / SKILLS",
-    headline: "What I do best.",
+  capabilities: {
+    title: 'What I work on',
     items: [
-      {
-        id: "product-ux",
-        number: "01",
-        title: "Product & UX flows",
-        description:
-          "User journeys, feature design, wireframes and information architecture for complex requirements.",
-      },
-      {
-        id: "mobile-web-ui",
-        number: "02",
-        title: "Mobile & web UI",
-        description:
-          "Production-ready interfaces designed for real phones and real desktops.",
-      },
-      {
-        id: "design-systems",
-        number: "03",
-        title: "Design systems",
-        description:
-          "Component libraries, type tokens and interface guidelines in Figma.",
-      },
-      {
-        id: "prototyping",
-        number: "04",
-        title: "Interactive prototyping",
-        description:
-          "Clickable prototypes for usability tests, founder reviews and developer handoff.",
-      },
-      {
-        id: "micro-interactions",
-        number: "05",
-        title: "Micro-interactions & motion",
-        description:
-          "Subtle animation, state feedback and transitions in Rive, Lottie and Figma.",
-      },
-      {
-        id: "dev-collaboration",
-        number: "06",
-        title: "Developer collaboration",
-        description:
-          "Clear component specs and steady communication, so designs adapt to technical limits instead of breaking on them.",
-      },
-    ] as SkillItem[],
-  },
-  toolkit: {
-    eyebrow: "05 / TOOLKIT",
-    headline: "Tools I use.",
-    intro: "What I reach for daily, from first sketch to final handoff.",
-    tools: [
-      "Figma",
-      "Adobe XD",
-      "Photoshop",
-      "Illustrator",
-      "Rive",
-      "Lottie",
-      "Premiere Pro",
+      'Product & UX Design',
+      'User Flows & Information Architecture',
+      'Mobile & Web Interface Design',
+      'Design Systems & Figma Components',
+      'Interactive Prototyping',
+      'Motion & Micro-interactions',
+      'Developer Handoff & Collaboration',
     ],
   },
-  philosophy: {
-    eyebrow: "06 / HOW I WORK",
-    headline: "How I work.",
-    statement:
-      "“I try to make complicated requirements easy to follow, keep interfaces consistent, and stay close to developers so what I design can actually be built.”",
-    body: "For familiar flows I go straight to high-fidelity design. When a problem needs more exploring, I start with wireframes. Either way, the process is practical and iterative.",
-    process: [
-      "Understand",
-      "Structure",
-      "Design",
-      "Prototype",
-      "Collaborate",
-      "Refine",
-    ],
+  tools: {
+    title: 'Tools I use.',
+    categories: [
+      {
+        category: 'Product Design',
+        items: [
+          { name: 'Figma', iconSrc: '/tools/figma.svg', iconWidth: 12, iconHeight: 18 },
+          { name: 'Adobe XD', iconSrc: '/tools/adobe-xd.svg', iconWidth: 18, iconHeight: 18 },
+        ],
+      },
+      {
+        category: 'Visual Production',
+        items: [
+          { name: 'Photoshop', iconSrc: '/tools/photoshop.svg', iconWidth: 18, iconHeight: 18 },
+          { name: 'Illustrator', iconSrc: '/tools/illustrator.svg', iconWidth: 18, iconHeight: 18 },
+          { name: 'Premiere Pro', iconSrc: '/tools/premiere-pro.svg', iconWidth: 18, iconHeight: 18 },
+        ],
+      },
+      {
+        category: 'Motion',
+        items: [
+          {
+            name: 'Rive',
+            iconSrc: '/tools/rive.svg',
+            iconWidth: 12,
+            iconHeight: 12,
+            darkBacking: true,
+          },
+          { name: 'LottieFiles', iconSrc: '/tools/lottiefiles.svg', iconWidth: 18, iconHeight: 18 },
+        ],
+      },
+      {
+        category: 'AI-assisted Workflow',
+        items: [
+          { name: 'ChatGPT', iconSrc: '/tools/chatgpt.svg', iconWidth: 18, iconHeight: 18 },
+          { name: 'Claude', iconSrc: '/tools/claude.svg', iconWidth: 18, iconHeight: 18 },
+          {
+            name: 'Gemini Antigravity IDE',
+            iconSrc: '/tools/antigravity-icon__full-color.svg',
+            iconWidth: 18,
+            iconHeight: 18,
+          },
+          { name: 'Codex', iconSrc: '/tools/codex.png', iconWidth: 18, iconHeight: 18 },
+        ],
+      },
+    ] as ToolCategory[],
+  },
+  education: {
+    title: 'Education',
+    degree: 'B.Sc. in Information Technology',
+    institution: 'Uka Tarsadia University.',
   },
   contact: {
-    eyebrow: "GET IN TOUCH",
-    headline: "Got a product or feature that needs designing?",
-    subheadline:
-      "Open to full-time and part-time roles, remote anywhere or on-site in Surat, Gujarat.",
-    email: "ayushrokad@gmail.com",
-    helperText: "Click to copy my email.",
-    copyright: "© 2026 Ayush Rokad",
-    resumeFileName: "Ayush_Rokad_Resume.pdf",
-    socialLinks: [
+    title: 'Contact',
+    supportingText:
+      'For product design opportunities, freelance enquiries or collaboration, feel free to email me.',
+  },
+  footer: {
+    location: 'Surat, Gujarat, India',
+    links: [
       {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/ayushrokad/",
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/ayushrokad/',
         isExternal: true,
       },
       {
-        label: "GitHub",
-        href: "https://github.com/ayushrokad/Ayush-Rokad",
+        label: 'GitHub',
+        href: 'https://github.com/ayushrokad',
         isExternal: true,
       },
       {
-        label: "Resume (PDF)",
-        href: "/Ayush_Rokad_Resume.pdf",
-        isExternal: true,
+        label: 'Download Resume',
+        href: '/Ayush_Rokad_Resume.pdf',
+        download: 'Ayush_Rokad_Resume.pdf',
       },
-    ] as SocialLink[],
+      {
+        label: 'Back to top',
+        href: '#overview',
+      },
+    ] as FooterLink[],
   },
 };
