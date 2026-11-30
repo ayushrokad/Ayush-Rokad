@@ -1,314 +1,114 @@
-export interface ExperienceEntry {
-  company: string;
-  role: string;
-  period: string;
-  summary: string;
-  bullets: string[];
-}
-
-export interface ProjectHighlight {
-  id: string;
-  number: string;
-  company: string;
-  period: string;
-  title: string;
-  description: string;
-  bullets: string[];
-  scope: string;
-  status: string;
-}
-
-export interface SkillItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface MetricItem {
-  value: string;
-  label: string;
-}
-
-export interface SocialLink {
-  label: string;
-  href: string;
-  isExternal?: boolean;
-}
-
 export const portfolioData = {
   meta: {
-    title: "Ayush Rokad | UI/UX & Product Designer in Surat",
+    title: 'Ayush Rokad — UI/UX & Product Designer',
     description:
-      "UI/UX and product designer in Surat, India. 3+ years designing mobile and web apps, from UX flows and design systems to prototypes. Open to work.",
-    author: "Ayush Rokad",
-    siteUrl: "https://ayush-rokad.vercel.app",
-    canonicalUrl: "https://ayush-rokad.vercel.app/",
-  },
-  navigation: {
-    brand: "AYUSH ROKAD",
-    links: [
-      { label: "About", href: "#about" },
-      { label: "Experience", href: "#experience" },
-      { label: "Selected Work", href: "#work" },
-      { label: "Skills", href: "#skills" },
-      { label: "Contact", href: "#contact" },
-    ],
-    cta: {
-      label: "Get in touch",
-      href: "#contact",
-    },
+      'Ayush Rokad is a UI/UX and Product Designer with 3+ years of experience designing mobile and web products. Based in Surat, India and open to remote opportunities.',
+    author: 'Ayush Rokad',
+    siteUrl: 'https://ayush-rokad.vercel.app',
+    canonicalUrl: 'https://ayush-rokad.vercel.app/',
   },
   hero: {
-    eyebrow: "Ayush Rokad · UI/UX & Product Designer",
-    headline: {
-      line1: "I turn tangled product",
-      line2: "requirements into",
-      highlight: "clear, easy-to-use experiences.",
-    },
     intro:
-      "I'm Ayush, a product designer with 3+ years of work on mobile and web products. I shape features, user flows and interfaces, usually in the gap where user needs, business goals and technical limits pull in different directions.",
-    ctas: {
-      primary: {
-        label: "See my work",
-        href: "#work",
-      },
-      secondary: {
-        label: "Say hello",
-        href: "#contact",
-      },
+      "I'm a UI/UX & Product Designer with 3+ years of experience designing mobile and web products. I work across user flows, interface systems and prototypes, helping turn business requirements into clear, usable experiences.",
+    recentWork:
+      'Most recently, I worked at Letmegrab on seller and customer experiences for a local-commerce platform. Before that, I designed 150+ mobile applications at Code Infosys across utility, tutorial, guide and lightweight game categories.',
+    availability:
+      'Based in Surat, Gujarat, India · Open to full-time and part-time opportunities · Remote worldwide.',
+  },
+  projects: [
+    {
+      id: 'seller-app',
+      number: '01',
+      title: 'Local Commerce Seller App',
+      company: 'Letmegrab',
+      type: 'Mobile product design',
+      period: '2024–2026',
+      description:
+        'A mobile platform that helps local merchants manage store operations, including their product catalog, inventory, orders, verification and store information.',
+      contribution:
+        'Redesigned existing modules and shaped new flows across catalog, inventory, orders and seller verification. Also designed Store Highlights and an Alerts view for items that needed attention.',
+      status: 'Project stage: Testing / pre-launch when my work concluded.',
     },
-    chips: [
-      {
-        label: "Experience",
-        value: "3+ years",
-      },
-      {
-        label: "Availability",
-        value: "Open to work",
-        isStatus: true,
-      },
-      {
-        label: "Focus",
-        value: "Mobile & web",
-      },
-      {
-        label: "Location",
-        value: "Surat, India (remote anywhere)",
-      },
-    ],
-  },
-  about: {
-    eyebrow: "01 / ABOUT",
-    headline: "From first idea to finished interface.",
-    paragraphs: [
-      "I started out designing mobile apps, which taught me the unglamorous things that make an interface feel right: consistency, small interaction details and shipping on a deadline. At Letmegrab I moved into product design proper, taking on feature thinking, end-to-end UX flows and components built to grow with the product.",
-      "I work closely with founders, product teams and developers. I work out what the business needs, raise technical constraints early, and hand over designs that are ready to build.",
-    ],
-    tagline: "Designed around users, built to scale.",
-    metrics: [
-      {
-        value: "3+",
-        label: "Years of experience",
-      },
-      {
-        value: "150+",
-        label: "Mobile apps designed",
-      },
-    ] as MetricItem[],
-  },
-  experience: {
-    eyebrow: "02 / EXPERIENCE",
-    headline: "Where I've worked.",
-    entries: [
-      {
-        company: "Letmegrab E-Commerce Platform Pvt. Ltd.",
-        role: "UI/UX Designer",
-        period: "Dec 2024 – Oct 2026",
-        summary:
-          "I designed mobile and web experiences for the customer, seller and admin sides of a local commerce platform.",
-        bullets: [
-          "Owned UX flows and high-fidelity UI for core modules and later updates",
-          "Designed inventory, multi-store checkout, seller verification and store operations",
-          "Built and maintained the Figma component library the design system grew from",
-          "Worked directly with the founder and developers to keep designs practical to build",
-        ],
-      },
-      {
-        company: "Code Infosys",
-        role: "UI/UX Designer",
-        period: "Jul 2023 – Oct 2024",
-        summary:
-          "I designed small mobile apps across very different concepts, as part of a 15-person design and development team.",
-        bullets: [
-          "Designed 150+ apps: utilities, tutorials, guides and games",
-          "Produced high-fidelity UI, reusable patterns and interactive prototypes",
-          "Added simple animations and micro-interactions to lightweight apps and games",
-          "Delivered consistent UI on real project deadlines",
-        ],
-      },
-    ] as ExperienceEntry[],
-  },
-  selectedWork: {
-    eyebrow: "03 / SELECTED WORK",
-    headline: "Products I've worked on.",
-    intro: "A few of the platforms and apps I've helped build.",
-    projects: [
-      {
-        id: "seller-app",
-        number: "01",
-        title: "Local Commerce Seller App",
-        company: "Letmegrab",
-        period: "2024–2026",
-        description:
-          "A seller app that lets local merchants run their whole store from one place: catalog, inventory, orders and customer engagement.",
-        bullets: [
-          "Redesigned existing seller modules to make them easier to use",
-          "Mapped UX flows for catalog, inventory, orders and merchant verification",
-          "Added Store Highlights and an Alerts view that surfaces what needs attention",
-          "Kept Figma components and prototypes organised as the product grew",
-        ],
-        scope: "2,000+ screens and modules (approx.)",
-        status: "In testing, pre-launch",
-      },
-      {
-        id: "customer-app",
-        number: "02",
-        title: "Local Commerce Customer App",
-        company: "Letmegrab",
-        period: "2024–2026",
-        description:
-          "A shopping app that helps people find and buy from stores near them, built around easy multi-store ordering and flexible fulfilment.",
-        bullets: [
-          "Shaped the customer journey, from discovering nearby stores to checkout",
-          "Designed multi-store checkout so split orders stay clear",
-          "Designed in-store pickup and doorstep delivery, chosen per store and per order",
-          "Prototyped key flows and documented component states and interactions",
-        ],
-        scope: "1,800+ screens and modules (approx.)",
-        status: "In testing, pre-launch",
-      },
-      {
-        id: "mobile-apps",
-        number: "03",
-        title: "150+ Mobile Applications",
-        company: "Code Infosys",
-        period: "2023–2024",
-        description:
-          "A large set of small apps: utility tools, tutorials, guides and light games.",
-        bullets: [
-          "Designed clear, accessible interfaces across very different app categories",
-          "Built reusable UI patterns that sped up each new app",
-          "Added basic animation and micro-interactions to the games",
-          "Shipped alongside developers on active release schedules",
-        ],
-        scope: "150+ apps",
-        status: "Shipped and live",
-      },
-    ] as ProjectHighlight[],
-  },
-  skills: {
-    eyebrow: "04 / SKILLS",
-    headline: "What I do best.",
-    items: [
-      {
-        id: "product-ux",
-        number: "01",
-        title: "Product & UX flows",
-        description:
-          "User journeys, feature design, wireframes and information architecture for complex requirements.",
-      },
-      {
-        id: "mobile-web-ui",
-        number: "02",
-        title: "Mobile & web UI",
-        description:
-          "Production-ready interfaces designed for real phones and real desktops.",
-      },
-      {
-        id: "design-systems",
-        number: "03",
-        title: "Design systems",
-        description:
-          "Component libraries, type tokens and interface guidelines in Figma.",
-      },
-      {
-        id: "prototyping",
-        number: "04",
-        title: "Interactive prototyping",
-        description:
-          "Clickable prototypes for usability tests, founder reviews and developer handoff.",
-      },
-      {
-        id: "micro-interactions",
-        number: "05",
-        title: "Micro-interactions & motion",
-        description:
-          "Subtle animation, state feedback and transitions in Rive, Lottie and Figma.",
-      },
-      {
-        id: "dev-collaboration",
-        number: "06",
-        title: "Developer collaboration",
-        description:
-          "Clear component specs and steady communication, so designs adapt to technical limits instead of breaking on them.",
-      },
-    ] as SkillItem[],
-  },
+    {
+      id: 'customer-app',
+      number: '02',
+      title: 'Local Commerce Customer App',
+      company: 'Letmegrab',
+      type: 'Mobile product design',
+      period: '2024–2026',
+      description:
+        'A shopping experience for discovering nearby local stores and ordering from multiple merchants.',
+      contribution:
+        'Designed customer journeys for store discovery, multi-store checkout and order flows, including in-store pickup and doorstep delivery choices at the store and order level.',
+      status: 'Project stage: Testing / pre-launch when my work concluded.',
+    },
+    {
+      id: 'mobile-apps',
+      number: '03',
+      title: '150+ Mobile Applications',
+      company: 'Code Infosys',
+      type: 'Mobile UI/UX design',
+      period: '2023–2024',
+      description:
+        'A collection of utility, tutorial, guide and lightweight game applications across different mobile product concepts.',
+      contribution:
+        'Designed 150+ mobile app interfaces, created reusable UI patterns, produced high-fidelity screens and prototypes, and worked on basic animations and interactions.',
+      status: 'Work included applications delivered for release.',
+    },
+  ],
+  experience: [
+    {
+      company: 'Letmegrab E-Commerce Platform Pvt. Ltd.',
+      role: 'UI/UX Designer',
+      period: 'Dec 2024 – Oct 2026',
+      summary:
+        'Worked across seller and customer products for a local-commerce platform, collaborating with the founder and development team.',
+    },
+    {
+      company: 'Code Infosys',
+      role: 'UI/UX Designer',
+      period: 'Jul 2023 – Oct 2024',
+      summary:
+        'Designed mobile interfaces across utility, tutorial, guide and lightweight game applications within a design and development team.',
+    },
+  ],
+  capabilities: [
+    'Product & UX design',
+    'User flows and information architecture',
+    'Mobile and web interfaces',
+    'Design systems and Figma components',
+    'Interactive prototyping',
+    'Motion and micro-interactions',
+    'Developer handoff and collaboration',
+  ],
   toolkit: {
-    eyebrow: "05 / TOOLKIT",
-    headline: "Tools I use.",
-    intro: "What I reach for daily, from first sketch to final handoff.",
-    tools: [
-      "Figma",
-      "Adobe XD",
-      "Photoshop",
-      "Illustrator",
-      "Rive",
-      "Lottie",
-      "Premiere Pro",
+    groups: [
+      {
+        label: 'Product design',
+        tools: ['Figma', 'Adobe XD'],
+      },
+      {
+        label: 'Visual production',
+        tools: ['Photoshop', 'Illustrator', 'Premiere Pro'],
+      },
+      {
+        label: 'Motion',
+        tools: ['Rive', 'LottieFiles'],
+      },
+      {
+        label: 'AI-assisted work',
+        tools: ['ChatGPT', 'Claude', 'Gemini Antigravity IDE', 'Codex'],
+      },
     ],
   },
-  philosophy: {
-    eyebrow: "06 / HOW I WORK",
-    headline: "How I work.",
-    statement:
-      "“I try to make complicated requirements easy to follow, keep interfaces consistent, and stay close to developers so what I design can actually be built.”",
-    body: "For familiar flows I go straight to high-fidelity design. When a problem needs more exploring, I start with wireframes. Either way, the process is practical and iterative.",
-    process: [
-      "Understand",
-      "Structure",
-      "Design",
-      "Prototype",
-      "Collaborate",
-      "Refine",
-    ],
+  education: {
+    degree: 'B.Sc. in Information Technology',
+    institution: 'Uka Tarsadia University',
   },
   contact: {
-    eyebrow: "GET IN TOUCH",
-    headline: "Got a product or feature that needs designing?",
-    subheadline:
-      "Open to full-time and part-time roles, remote anywhere or on-site in Surat, Gujarat.",
-    email: "ayushrokad@gmail.com",
-    helperText: "Click to copy my email.",
-    copyright: "© 2026 Ayush Rokad",
-    resumeFileName: "Ayush_Rokad_Resume.pdf",
-    socialLinks: [
-      {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/ayushrokad/",
-        isExternal: true,
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/ayushrokad/Ayush-Rokad",
-        isExternal: true,
-      },
-      {
-        label: "Resume (PDF)",
-        href: "/Ayush_Rokad_Resume.pdf",
-        isExternal: true,
-      },
-    ] as SocialLink[],
+    intro: 'For product design roles, freelance enquiries or collaboration, feel free to email me.',
+    email: 'ayushrokad@gmail.com',
+    availability: 'Open to full-time, part-time and remote opportunities; on-site in Surat, Gujarat.',
+    resume: '/Ayush_Rokad_Resume.pdf',
   },
 };
