@@ -1,48 +1,39 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { portfolioData } from '@/data/portfolio';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#111315',
+  themeColor: '#fbf5e6',
   width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ayush-rokad.vercel.app'),
+  metadataBase: new URL(portfolioData.meta.siteUrl),
   title: portfolioData.meta.title,
   description: portfolioData.meta.description,
   authors: [{ name: portfolioData.meta.author }],
   alternates: {
-    canonical: 'https://ayush-rokad.vercel.app/',
+    canonical: portfolioData.meta.canonicalUrl,
   },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
   },
   openGraph: {
     title: portfolioData.meta.title,
     description: portfolioData.meta.description,
-    url: 'https://ayush-rokad.vercel.app/',
+    url: portfolioData.meta.canonicalUrl,
     siteName: 'Ayush Rokad',
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
     images: [
       {
@@ -70,17 +61,16 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Ayush Rokad',
   jobTitle: 'UI/UX & Product Designer',
-  url: 'https://ayush-rokad.vercel.app/',
-  image: 'https://ayush-rokad.vercel.app/og-image.png',
+  url: portfolioData.meta.canonicalUrl,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Surat',
     addressRegion: 'Gujarat',
-    addressCountry: 'India',
+    addressCountry: 'IN',
   },
   sameAs: [
     'https://www.linkedin.com/in/ayushrokad/',
-    'https://github.com/ayushrokad/Ayush-Rokad',
+    'https://github.com/ayushrokad',
   ],
   knowsAbout: [
     'UI/UX Design',
@@ -95,19 +85,16 @@ const jsonLd = {
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} dark scroll-smooth`}>
-      <head>
-        <link rel="canonical" href="https://ayush-rokad.vercel.app/" />
+    <html lang="en" className={inter.variable}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="bg-[#111315] text-[#F1F0EC] antialiased selection:bg-[#AFA4FF]/30 selection:text-white font-sans">
         {children}
       </body>
     </html>
