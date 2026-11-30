@@ -58,7 +58,7 @@ a:focus-visible {
 }
 
 .site-shell {
-  width: min(100% - 40px, 560px);
+  width: min(100% - 40px, 480px);
   margin-inline: auto;
 }
 
@@ -337,7 +337,7 @@ p {
 
 @media (max-width: 430px) {
   .site-shell {
-    width: min(100% - 32px, 560px);
+    width: min(100% - 32px, 480px);
   }
 
   .site-header {
@@ -351,6 +351,8 @@ p {
 
   .item-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
+    column-gap: 8px;
   }
 
   .item-period {
